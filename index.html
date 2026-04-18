@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elena Voss · Modern Creative Portfolio</title>
+  <!-- Tailwind CSS v3 + Font Awesome Icons + Google Fonts (Inter) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Tailwind config override for smoother modern feel -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards',
+            'fade-in': 'fadeIn 0.5s ease forwards',
+            'scale-gentle': 'scaleGentle 0.4s ease-out forwards',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            scaleGentle: {
+              '0%': { transform: 'scale(0.98)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+          },
+          boxShadow: {
+            'glass': '0 8px 32px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.02)',
+            'glow': '0 20px 35px -12px rgba(0,0,0,0.1)',
+          },
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* subtle smooth scroll & better defaults */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #fefcf7;
+      background-image: radial-gradient(circle at 10% 20%, rgba(245, 240, 230, 0.4) 2%, transparent 2.5%),
+                        radial-gradient(circle at 85% 70%, rgba(210, 190, 165, 0.1) 1.5%, transparent 2%);
+      background-size: 40px 40px, 28px 28px;
+    }
+    /* custom hover lift */
+    .hover-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.08);
+    }
+    .card-hover {
+      transition: all 0.25s;
+    }
+    .card-hover:hover img {
+      transform: scale(1.02);
+    }
+    /* custom smooth underline for nav - updated to blue accent */
+    .nav-underline {
+      position: relative;
+    }
+    .nav-underline::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #3b82f6; /* blue-500 */
+      transition: width 0.25s ease;
+    }
+    .nav-underline:hover::after {
+      width: 100%;
+    }
+    /* modern focus ring - blue accent */
+    *:focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="font-sans text-stone-800 antialiased">
+
+  <!-- ==================== HEADER / NAVIGATION (sticky, minimal) ==================== -->
+  <header class="sticky top-0 z-50 bg-white/75 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <!-- Logo + name - updated gradient to blue -->
+      <div class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-stone-500 flex items-center justify-center text-white font-bold text-lg shadow-sm transition-all duration-300 group-hover:scale-105">E</div>
+        <span class="text-xl font-semibold tracking-tight text-stone-800">Elena Voss</span>
+      </div>
+      
+      <!-- Navigation Links (clean, no JS, anchor smooth scroll) -->
+      <nav class="flex gap-6 text-sm md:text-base font-medium">
+        <a href="#work" class="nav-underline text-stone-600 hover:text-stone-900 transition">Work</a>
+        <a href="#about" class="nav-underline text-stone-600 hover:text-stone-900 transition">About</a>
+        <a href="#services" class="nav-underline text-stone-600 hover:text-stone-900 transition">Services</a>
+        <a href="#contact" class="nav-underline text-stone-600 hover:text-stone-900 transition">Contact</a>
+      </nav>
+      
+      <!-- subtle CTA button (ghost) - updated hover to blue -->
+      <div>
+        <a href="#contact" class="hidden md:inline-block px-5 py-2 text-sm font-medium rounded-full border border-stone-300 text-stone-700 hover:border-blue-500 hover:text-blue-700 hover:bg-blue-50 transition-all duration-200">Let's talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION (modern, split layout) ==================== -->
+    <section class="relative overflow-hidden pt-10 pb-16 md:pt-20 md:pb-24 px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+          <!-- Left Hero Text -->
+          <div class="flex-1 text-center lg:text-left animate-[fade-in-up_0.5s_ease_forwards]">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-medium tracking-wide border border-blue-200/60 shadow-sm">
+              ✦ Full Stack Developer
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-7xl font-bold tracking-tight leading-[1.15] text-stone-900 max-w-3xl lg:max-w-full">
+              Web Developer <br><span class="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">experiences</span> with soul.
+            </h1>
+            <p class="mt-6 text-lg text-stone-500 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              I'm Elena — designer & creative developer. I turn ideas into minimal, powerful digital identities that resonate.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
+              <a href="#work" class="px-8 py-3 rounded-full bg-stone-900 text-white font-medium shadow-md hover:bg-stone-700 transition-all duration-200 hover:shadow-lg transform hover:-translate-y-0.5">View projects →</a>
+              <a href="#contact" class="px-8 py-3 rounded-full border border-stone-300 bg-white/60 text-stone-700 font-medium hover:border-blue-400 hover:bg-blue-50 transition-all duration-200">Get in touch</a>
+            </div>
+            <!-- mini trust row - updated icons to blue -->
+            <div class="mt-10 flex gap-6 text-sm text-stone-400 justify-center lg:justify-start">
+              <span class="flex items-center gap-1"><i class="fa-regular fa-circle-check text-blue-500"></i> 6+ years exp</span>
+              <span class="flex items-center gap-1"><i class="fa-regular fa-star text-blue-500"></i> 80+ projects</span>
+              <span class="flex items-center gap-1"><i class="fa-regular fa-globe text-blue-500"></i> Global clients</span>
+            </div>
+          </div>
+          
+          <!-- Right Hero Image (modern abstract / artistic) -->
+          <div class="flex-1 flex justify-center animate-[scaleGentle_0.6s_ease-out_forwards]">
+            <div class="relative w-80 h-80 md:w-[420px] md:h-[420px] rounded-3xl overflow-hidden shadow-2xl shadow-blue-900/10 ring-1 ring-white/40">
+              <img src="https://media.sproutsocial.com/uploads/2022/06/profile-picture.jpeg" alt="Elena Voss portrait creative" class="w-full h-full object-cover object-top transition duration-700 hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-900/20 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+            <!-- floating badge - updated to blue theme -->
+            <div class="absolute lg:relative hidden lg:block -bottom-4 -right-6 bg-white/90 backdrop-blur-sm rounded-2xl p-3 shadow-lg border border-stone-100 w-36">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic text-blue-500 text-sm"></i>
+                <span class="text-xs font-semibold text-stone-700">Art Direction</span>
+              </div>
+              <div class="text-xs text-stone-500 mt-1">✦ UX-focused design</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- abstract decorative wave -->
+      <div class="absolute bottom-0 left-0 w-full overflow-hidden pointer-events-none opacity-30">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-16 text-stone-200 fill-current">
+          <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== WORK / PORTFOLIO SECTION (modern grid) ==================== -->
+    <section id="work" class="py-20 px-6 lg:px-8 bg-white/40 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto">
+        <!-- section heading - updated to blue accent -->
+        <div class="text-center max-w-2xl mx-auto mb-16 animate-[fade-in_0.7s_ease]">
+          <span class="text-blue-600 font-semibold text-sm tracking-wider uppercase">Selected creations</span>
+          <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mt-2">Recent work</h2>
+          <div class="w-20 h-1 bg-blue-400/60 rounded-full mx-auto mt-4"></div>
+          <p class="mt-5 text-stone-500">Digital experiences that blend minimal aesthetics with powerful storytelling.</p>
+        </div>
+        
+        <!-- project cards grid (3 columns, responsive) -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div class="group bg-white rounded-2xl overflow-hidden shadow-glass hover:shadow-glow transition-all duration-300 card-hover border border-stone-100">
+            <div class="overflow-hidden h-64">
+              <img src="https://miro.medium.com/1*7k-C5OKr7iST_LaheCLS6A.jpeg" alt="Brand identity project" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-xl font-bold text-stone-800">Web Development</h3>
+                  <p class="text-stone-500 text-sm mt-1">Brand identity & web design</p>
+                </div>
+                <i class="fa-regular fa-arrow-up-right-from-square text-stone-400 group-hover:text-blue-500 transition"></i>
+              </div>
+              <p class="mt-3 text-stone-600 text-sm leading-relaxed">Minimalist visual language, organic textures and bold typography for creative collective.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-xs px-2 py-1 rounded-full bg-stone-100 text-stone-600">Figma</span>
+                <span class="text-xs px-2 py-1 rounded-full bg-stone-100 text-stone-600">Identity</span>
+              </div>
+            </div>
+          </div>
+          <!-- Project 2 -->
+          <div class="group bg-white rounded-2xl overflow-hidden shadow-glass hover:shadow-glow transition-all duration-300 card-hover border border-stone-100">
+            <div class="overflow-hidden h-64">
+              <img src="https://images.pexels.com/photos/1181373/pexels-photo-1181373.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="digital product design" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-xl font-bold text-stone-800">LUMINA App</h3>
+                  <p class="text-stone-500 text-sm mt-1">UX/UI for wellness platform</p>
+                </div>
+                <i class="fa-regular fa-arrow-up-right-from-square text-stone-400 group-hover:text-blue-500 transition"></i>
+              </div>
+              <p class="mt-3 text-stone-600 text-sm leading-relaxed">Designed calm, intuitive interface that increased user retention by 42%.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-xs px-2 py-1 rounded-full bg-stone-100 text-stone-600">Mobile</span>
+                <span class="text-xs px-2 py-1 rounded-full bg-stone-100 text-stone-600">Prototype</span>
+              </div>
+            </div>
+          </div>
+          <!-- Project 3 -->
+          <div class="group bg-white rounded-2xl overflow-hidden shadow-glass hover:shadow-glow transition-all duration-300 card-hover border border-stone-100">
+            <div class="overflow-hidden h-64">
+              <img src="https://images.pexels.com/photos/326501/pexels-photo-326501.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="editorial design" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-xl font-bold text-stone-800">KINDRED Mag</h3>
+                  <p class="text-stone-500 text-sm mt-1">Editorial & visual identity</p>
+                </div>
+                <i class="fa-regular fa-arrow-up-right-from-square text-stone-400 group-hover:text-blue-500 transition"></i>
+              </div>
+              <p class="mt-3 text-stone-600 text-sm leading-relaxed">Art direction & layout design for quarterly print magazine about sustainable living.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="text-xs px-2 py-1 rounded-full bg-stone-100 text-stone-600">Print</span>
+                <span class="text-xs px-2 py-1 rounded-full bg-stone-100 text-stone-600">Typography</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- subtle link to more work (mock) - updated hover to blue -->
+        <div class="text-center mt-14">
+          <a href="#" class="inline-flex items-center gap-2 text-stone-600 font-medium border-b border-stone-300 hover:border-blue-500 hover:text-blue-700 transition pb-1">View full case studies <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION (minimal split, modern) ==================== -->
+    <section id="about" class="py-24 px-6 lg:px-8 bg-stone-50/60">
+      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-14 items-center">
+        <div class="flex-1 order-2 lg:order-1 animate-[fade-in-up_0.5s_ease]">
+          <span class="text-blue-600 text-sm font-semibold tracking-wider uppercase">My story</span>
+          <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mt-3">Design that <br>connects & inspires</h2>
+          <div class="mt-6 space-y-4 text-stone-600 leading-relaxed">
+            <p>Based between Berlin and Copenhagen, I've spent the last 6 years collaborating with startups, agencies and cultural institutions to build meaningful digital identities.</p>
+            <p>My approach merges clean aesthetics with functional storytelling — believing that great design is both invisible and unforgettable.</p>
+            <p>Outside the studio, I teach creative workshops and write about the future of digital craft. Let's shape something intentional together.</p>
+          </div>
+          <div class="mt-8 flex gap-6">
+            <div>
+              <div class="text-3xl font-bold text-stone-800">50+</div>
+              <div class="text-sm text-stone-500">happy clients</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-stone-800">12</div>
+              <div class="text-sm text-stone-500">awards recog.</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-stone-800">4</div>
+              <div class="text-sm text-stone-500">continents</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 order-1 lg:order-2 flex justify-center">
+          <div class="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl ring-4 ring-white/70">
+            <img src="https://img.freepik.com/premium-vector/flat-isometric-illustration-web-developer-working-computer-setup_1272652-317.jpg" alt="Elena studio moment" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION (modern cards + icons) - updated blue accents ==================== -->
+    <section id="services" class="py-20 px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider">What I do</span>
+          <h2 class="text-4xl font-bold text-stone-900 mt-2">Creative expertise</h2>
+          <p class="text-stone-500 mt-3">Tailored design solutions that elevate your brand</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-7">
+          <div class="bg-white/70 backdrop-blur-sm p-7 rounded-3xl border border-stone-200 shadow-sm hover-lift transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-5">🎨</div>
+            <h3 class="text-xl font-bold text-stone-800">Brand Identity</h3>
+            <p class="text-stone-500 mt-2 text-sm leading-relaxed">Visual strategy, logo design, color systems and guidelines that make you stand out.</p>
+          </div>
+          <div class="bg-white/70 backdrop-blur-sm p-7 rounded-3xl border border-stone-200 shadow-sm hover-lift transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-5">💻</div>
+            <h3 class="text-xl font-bold text-stone-800">Web & UI Design</h3>
+            <p class="text-stone-500 mt-2 text-sm leading-relaxed">Responsive websites, user interfaces & prototypes with modern aesthetics & usability.</p>
+          </div>
+          <div class="bg-white/70 backdrop-blur-sm p-7 rounded-3xl border border-stone-200 shadow-sm hover-lift transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-5">📸</div>
+            <h3 class="text-xl font-bold text-stone-800">Art Direction</h3>
+            <p class="text-stone-500 mt-2 text-sm leading-relaxed">Creative campaigns, visual storytelling and asset creation for digital & print.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & NEWSLETTER (blue themed) ==================== -->
+    <section id="contact" class="py-24 px-6 lg:px-8 bg-stone-900 text-white rounded-t-3xl">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 bg-stone-800/70 backdrop-blur-sm px-4 py-1.5 rounded-full text-blue-300 text-sm mb-6 border border-stone-700">
+          <i class="fa-regular fa-comment-dots"></i> <span>Let's collaborate</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Have a project in mind?</h2>
+        <p class="text-stone-300 max-w-xl mx-auto mt-4 text-lg">Reach out for new opportunities, creative partnership or just a friendly hello.</p>
+        
+        <!-- simple contact form without javascript (pure static, but works as demo) - blue accent button -->
+        <div class="mt-12 max-w-xl mx-auto bg-stone-800/40 p-1 rounded-2xl backdrop-blur-sm border border-stone-700/60">
+          <form action="#" method="post" class="flex flex-col sm:flex-row gap-3 p-2">
+            <input type="email" placeholder="Your email address" required class="flex-1 px-5 py-3 rounded-full bg-white text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-blue-500 border-0">
+            <button type="submit" class="px-6 py-3 rounded-full bg-blue-500 text-white font-semibold hover:bg-blue-400 transition-all shadow-md hover:shadow-xl transform hover:-translate-y-0.5">Send inquiry →</button>
+          </form>
+          <p class="text-xs text-stone-400 mt-3 pb-2 text-center">I'll respond within 48 hours. No spam, just genuine conversation.</p>
+        </div>
+        
+        <!-- contact details row - updated blue icons -->
+        <div class="flex flex-wrap justify-center gap-8 mt-16 text-stone-300 text-sm">
+          <div class="flex items-center gap-2"><i class="fa-regular fa-envelope text-blue-400"></i> hello@elenavoss.design</div>
+          <div class="flex items-center gap-2"><i class="fa-brands fa-instagram text-blue-400"></i> @elena.voss</div>
+          <div class="flex items-center gap-2"><i class="fa-brands fa-linkedin-in text-blue-400"></i> linkedin/in/elenavoss</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (simple modern) ==================== -->
+  <footer class="bg-stone-900 text-stone-400 border-t border-stone-800/50 pt-10 pb-8 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400 text-xs font-bold">EV</div>
+        <span class="text-sm font-light tracking-wide">© 2026 Elena Voss — Studio of modern aesthetics</span>
+      </div>
+      <div class="flex gap-6 text-sm">
+        <a href="#" class="hover:text-blue-400 transition">Instagram</a>
+        <a href="#" class="hover:text-blue-400 transition">Behance</a>
+        <a href="#" class="hover:text-blue-400 transition">LinkedIn</a>
+      </div>
+    </div>
+    <div class="text-center text-xs text-stone-500 mt-6">Designed with minimal footprint · No JavaScript needed · Pure Tailwind CSS</div>
+  </footer>
+
+</body>
+</html>
